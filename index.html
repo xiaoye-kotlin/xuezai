@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e13">
+<title>雪崽</title>
+<style>
+/* A private winter sky: quiet silver, champagne light and rose; mobile gives the sculpture a separate, flexible grid row. */
+:root{--bg:#080e13;--ink:#f3eee5;--muted:#9aa6ac;--gold:#e9cd99;--rose:#e7a6b5;--panel:#111b22;--line:color-mix(in srgb,var(--ink),transparent 85%);--display:'Songti SC','STSong','SimSun',serif;--body:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;--numeral:'Palatino Linotype',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}body{color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--rose);outline-offset:5px}[hidden]{display:none!important}
+.shell{width:min(1600px,100%);margin:auto;height:100svh;min-height:620px;display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.5fr);grid-template-rows:88px minmax(220px,1fr) 166px;grid-template-areas:'header header' 'intro scene' 'days scene';padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);isolation:isolate}
+.header{grid-area:header;display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:1}.brand{font:20px var(--display);letter-spacing:.24em;color:var(--gold)}.tools{display:flex;gap:8px}.icon-button{width:44px;height:44px;border:1px solid transparent;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--muted);transition:color .2s,border-color .2s}.icon-button:hover,.icon-button[aria-pressed='true']{border-color:var(--line);color:var(--gold)}.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.intro{grid-area:intro;align-self:center;padding-left:clamp(0px,3vw,48px);padding-bottom:6px;min-width:0}.eyebrow{color:var(--muted);font-size:9px;letter-spacing:.28em}.intro h1{margin:24px 0 22px;font:400 clamp(38px,4.1vw,68px)/1.5 var(--display);letter-spacing:.05em;text-wrap:balance}.intro h1 em{font-style:normal;color:var(--gold)}.intro p{margin:0;color:var(--muted);font-size:12px;line-height:2.2;letter-spacing:.12em}.intro p span{color:var(--ink)}
+.scene{grid-area:scene;position:relative;min-width:0;min-height:0;overflow:hidden;outline:none}.scene:focus-visible{outline:1px solid var(--line);outline-offset:-10px}.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.scene canvas:active{cursor:grabbing}.fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:24px}
+.anniversary{grid-area:days;align-self:start;padding-left:clamp(0px,3vw,48px);min-width:0}.count{display:flex;align-items:baseline;gap:13px;font-size:11px;letter-spacing:.15em;color:var(--muted)}.count strong{font:400 62px/1.1 var(--numeral);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink)}.since{display:block;margin-top:13px;color:var(--muted);font:10px var(--body);letter-spacing:.16em}.since span{color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left,0px)) 24px max(20px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--bg),transparent 16%);backdrop-filter:blur(16px)}.letter{width:min(460px,100%);max-height:calc(100svh - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);padding:36px 32px 25px;box-shadow:0 30px 100px color-mix(in srgb,var(--bg),transparent 5%)}.letter h2{font:400 29px var(--display);color:var(--gold);margin:0 0 27px}.letter p{color:var(--muted);font-size:13px;line-height:2.1;margin:0 0 16px}.letter .emphasis{color:var(--ink);font-family:var(--display);font-size:18px}.signature{color:var(--gold);text-align:right;font:18px var(--display);margin:29px 0}.close{display:block;width:100%;min-height:44px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.2em;padding-top:18px}.close:hover{color:var(--gold)}
+@media(max-width:760px){.shell{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));min-height:580px;grid-template-columns:minmax(0,1fr);grid-template-rows:66px 112px minmax(260px,1fr) 116px;grid-template-areas:'header' 'intro' 'scene' 'days'}.brand{font-size:17px}.tools{gap:2px}.intro{padding:0;align-self:center;text-align:center}.eyebrow{font-size:8px;letter-spacing:.25em}.intro h1{font-size:clamp(27px,7.2vw,34px);line-height:1.45;margin:12px 0 10px;letter-spacing:.025em;white-space:nowrap}.intro h1 br{display:none}.intro p{font-size:10px;line-height:1.8;letter-spacing:.06em}.intro p br{display:none}.scene{margin-inline:-4px}.anniversary{padding:8px 0 0;align-self:start;text-align:center}.count{justify-content:center;font-size:10px;gap:12px}.count strong{font-size:46px}.since{font-size:9px;margin-top:10px;letter-spacing:.12em}.letter{padding:29px 25px 22px}.letter h2{font-size:25px}.letter p{font-size:12px}.letter .emphasis{font-size:16px}}
+@media(max-height:560px) and (min-width:761px){.shell{min-height:440px;grid-template-rows:66px minmax(160px,1fr) 110px}.intro h1{font-size:37px;margin:8px 0}.count strong{font-size:42px}.since{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="header"><div class="brand">雪崽</div><div class="tools">
+<button class="icon-button" id="music" type="button" aria-label="播放音乐" aria-pressed="false" title="音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button>
+<button class="icon-button" id="openLetter" type="button" aria-label="读一封写给雪崽的信" title="给雪崽的信"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg></button>
+</div></header>
+<section class="intro"><div class="eyebrow">FOR MY ONE &amp; ONLY</div><h1>圣诞快乐，<br><em>雪崽。</em></h1><p>田冀雪，<span>每一个冬天，都想和你一起。</span></p></section>
+<div class="scene" id="scene" role="button" tabindex="0" aria-label="雪崽的粒子星光，动画结束后点击重播"><canvas id="sky" aria-hidden="true"></canvas><p class="fallback" id="fallback" hidden>请用新版浏览器打开这片星光。</p></div>
+<section class="anniversary" aria-label="在一起的日子"><div class="count"><span>相爱</span><strong id="days">490</strong><span>天</span></div><time class="since" datetime="2025-07-30">2025.07.30 <span>—</span> 此后的每一天</time></section>
+</main>
+<div class="modal" id="modal" hidden><article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><h2 id="letterTitle">给我的雪崽</h2><p>从 2025 年 7 月 30 日开始，<br>我们已经相爱了 <span id="letterDays">490</span> 天。</p><p class="emphasis">把你的名字写进星光里，<br>也把你放进我的以后。</p><p>田冀雪，和你在一起的日子，让平常的生活也有了值得期待的瞬间。今天想送你一棵圣诞树，也想把这些藏在心里的话，好好说给你听。</p><p>希望未来还有很多个冬天，我们可以一起过。你一直做我的雪崽，我一直喜欢你。</p><div class="signature">--豪</div><button class="close" id="closeLetter" type="button">收好这封信</button></article></div>
+<!-- Visual research: https://github.com/Mzying022/christmas-tree.
+MIT License — Copyright (c) 2026 Mzying022
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<script>
+(()=>{'use strict';
+// Calendar-day difference in Beijing; independent of the viewer's timezone and daylight saving.
+function togetherDays(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+ const values=Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));
+ return Math.max(0,Math.floor((Date.UTC(values.year,values.month-1,values.day)-Date.UTC(2025,6,30))/86400000));
+}
+function updateDays(){const days=togetherDays();document.getElementById('days').textContent=days;document.getElementById('letterDays').textContent=days;}
+updateDays();setInterval(updateDays,30000);
+const scene=document.getElementById('scene'),canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+const modal=document.getElementById('modal'),openButton=document.getElementById('openLetter'),closeButton=document.getElementById('closeLetter');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode='scatter',stage=0,stageTime=0,playing=true,raf=0,last=0,time=0,turn=.12,drag=null,starOpacity=0;
+const order=['scatter','name','heart','tree'],durations=[1250,1600,1600,650];
+let W=0,H=0,D=1,focal=0,cx=0,cy=0;
+const PI=Math.PI,random=(a,b)=>a+Math.random()*(b-a),mix=(a,b,k)=>a+(b-a)*k;
+const palette=['#f8dfa7','#d9ba7e','#eaa1b4','#eaf3f4','#8bbeb4'],sprites=[],points=[],stars=[];
+function startSequence(){stage=0;stageTime=0;mode='scatter';playing=true;turn=.12;}
+function advanceSequence(dt){if(!playing)return;stageTime+=dt*1000;if(stageTime>=durations[stage]){stageTime=0;if(stage<order.length-1){stage++;mode=order[stage];}else playing=false;}}
+function resize(){const box=scene.getBoundingClientRect();W=box.width;H=box.height;D=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);cx=W*.5;cy=H*.48;focal=Math.min(H*1.12,W*1.26);}
+function project(x,y,z,angle){const c=Math.cos(angle),s=Math.sin(angle),rx=x*c+z*s,rz=z*c-x*s,k=focal/(10+rz);return{x:cx+rx*k,y:cy-y*k,k};}
+function point(x,y,size,color,alpha){ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.drawImage(sprites[color],x-size,y-size,size*2,size*2);}
+function build(){
+ for(const color of palette){const sprite=document.createElement('canvas');sprite.width=sprite.height=36;const g=sprite.getContext('2d'),r=g.createRadialGradient(18,18,0,18,18,18);r.addColorStop(0,'#fff9ef');r.addColorStop(.1,color);r.addColorStop(.25,color+'a0');r.addColorStop(.55,color+'24');r.addColorStop(1,color+'00');g.fillStyle=r;g.fillRect(0,0,36,36);sprites.push(sprite);}
+ const text=document.createElement('canvas');text.width=940;text.height=270;const tc=text.getContext('2d');tc.fillStyle='#fff';tc.font='600 205px "Microsoft YaHei","PingFang SC",sans-serif';tc.textAlign='center';tc.textBaseline='middle';tc.fillText('田冀雪',470,135);const pixels=tc.getImageData(0,0,940,270).data,letters=[];
+ for(let y=8;y<265;y+=3)for(let x=8;x<935;x+=3)if(pixels[(y*940+x)*4+3]>120)letters.push([(x-470)/102,(135-y)/102]);
+ const count=innerWidth<=760?3500:6200;
+ for(let i=0;i<count;i++){
+  const u=Math.random(),kind=Math.random(),angle=kind<.58?u*PI*2*4.8+(i%3)*PI*2/3+random(-.08,.08):random(0,PI*2);
+  const y=kind>.58&&kind<.78?Math.min(1,Math.floor(u*17)/16+random(-.006,.006)):u;
+  const radius=2.42*Math.pow(1-y,.86)*(kind<.78?random(.92,1.04):Math.sqrt(Math.random()));
+  const a=random(0,PI*2),fill=Math.pow(Math.random(),.28),letter=letters[Math.floor(Math.random()*letters.length)]||[0,0];
+  const theta=random(0,PI*2),r=random(2,4.4),sy=random(-3.2,3.2),sx=Math.cos(theta)*r,sz=Math.sin(theta)*r*.6;
+  points.push({tx:Math.cos(angle)*radius,ty:-3+y*6.1,tz:Math.sin(angle)*radius,hx:16*Math.pow(Math.sin(a),3)*.17*fill,hy:(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.17*fill+.15,hz:random(-.3,.3),nx:letter[0],ny:letter[1],nz:random(-.05,.05),sx,sy,sz,x:sx,y:sy,z:sz,p:random(0,PI*2),size:Math.random()<.035?random(1.9,2.8):random(.65,1.35),c:kind<.58?(i%7===0?2:0):i%5});
+ }
+ for(let i=0;i<65;i++)stars.push({x:Math.random(),y:Math.random(),phase:random(0,PI*2),size:random(.4,1.1)});
+}
+function drawStar(x,y,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.fillStyle=palette[0];ctx.shadowColor=palette[0];ctx.shadowBlur=22;ctx.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,r=i%2?5:13;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();ctx.restore();}
+function render(now){
+ const dt=Math.min((now-(last||now-16))/1000,.05);last=now;
+ const paused=!modal.hidden;
+ if(!paused){advanceSequence(dt);if(!reduced)time+=dt;}
+ ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='#080e13';ctx.fillRect(0,0,W,H);
+ const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.6);glow.addColorStop(0,mode==='heart'?'#67334518':'#60818b10');glow.addColorStop(1,'#080e1300');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ for(const s of stars){ctx.globalAlpha=.1+(.5+.5*Math.sin(time*.5+s.phase))*.25;ctx.fillStyle='#dfeaec';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.size,0,PI*2);ctx.fill();}
+ ctx.globalCompositeOperation='lighter';
+ // 95% of a morph settles in about 0.29 s, versus 0.83 s in the earlier page.
+ const k=paused?0:reduced?1:1-Math.exp(-dt*10.5),angle=mode==='tree'?turn:Math.sin(time*.2)*.025;
+ if(!paused&&!drag&&mode==='tree'&&!reduced)turn+=dt*.055;
+ starOpacity=mix(starOpacity,mode==='tree'?1:0,k);
+ for(const p of points){let x,y,z;if(mode==='tree'){x=p.tx;y=p.ty;z=p.tz;}else if(mode==='name'){x=p.nx;y=p.ny;z=p.nz;}else if(mode==='heart'){x=p.hx;y=p.hy;z=p.hz;}else{x=p.sx+Math.sin(time*.4+p.p)*.17;y=p.sy+Math.cos(time*.35+p.p)*.15;z=p.sz;}
+ p.x=mix(p.x,x,k);p.y=mix(p.y,y,k);p.z=mix(p.z,z,k);const q=project(p.x,p.y,p.z,angle),size=Math.max(.8,Math.min(8,p.size*q.k*.09));point(q.x,q.y,size,mode==='heart'?(p.c%4===0?0:2):p.c,(.57+.28*Math.sin(time*1.7+p.p))*Math.max(.3,1-p.z*.12));}
+ if(starOpacity>.005){for(let r=0;r<2;r++)for(let i=0;i<130;i++){const a=i/130*PI*2+time*.045*(r?1:-1),q=project(Math.cos(a)*(2.8+r*.5),-3.18,Math.sin(a)*(2.8+r*.5),turn);point(q.x,q.y,1.1,r?2:0,starOpacity*.25);}const top=project(0,3.43,0,turn);drawStar(top.x,top.y,starOpacity);}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';raf=requestAnimationFrame(render);
+}
+function hitsTree(x,y){const top=project(0,3.65,0,turn),bottom=project(0,-3.6,0,turn);if(y<top.y-12||y>bottom.y+12)return false;const fraction=Math.max(0,Math.min(1,(y-top.y)/(bottom.y-top.y)));return Math.abs(x-cx)<22+fraction*focal*.29;}
+canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(mode==='tree')turn+=(e.clientX-drag.x)*.006;drag.x=e.clientX;});
+canvas.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id){const moved=Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY),box=canvas.getBoundingClientRect();if(moved<8&&mode==='tree'&&!playing&&hitsTree(e.clientX-box.left,e.clientY-box.top))startSequence();}drag=null;});
+canvas.addEventListener('pointercancel',()=>{drag=null;});canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+scene.addEventListener('keydown',e=>{if((e.key==='Enter'||e.code==='Space')&&!playing){e.preventDefault();startSequence();}});
+function closeLetter(){modal.hidden=true;openButton.focus();}
+openButton.addEventListener('click',()=>{updateDays();modal.hidden=false;closeButton.focus();});closeButton.addEventListener('click',closeLetter);modal.addEventListener('click',e=>{if(e.target===modal)closeLetter();});
+addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')closeLetter();if(e.key==='Tab'){e.preventDefault();closeButton.focus();}});
+let audio=null,master=null,musicOn=false,audioTimer=null,nextNote=0,note=0;
+const musicButton=document.getElementById('music'),melody=[76,79,83,79,74,78,81,78,72,76,79,76,71,74,78,74];
+function scheduleAudio(){if(!musicOn||document.hidden)return;while(nextNote<audio.currentTime+.6){const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=440*Math.pow(2,(melody[note++%melody.length]-69)/12);g.gain.setValueAtTime(0,nextNote);g.gain.linearRampToValueAtTime(.14,nextNote+.015);g.gain.exponentialRampToValueAtTime(.0001,nextNote+1.8);o.connect(g);g.connect(master);o.start(nextNote);o.stop(nextNote+1.85);nextNote+=.43;}}
+musicButton.addEventListener('click',async()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw new Error('Audio unavailable');if(!audio){audio=new A();master=audio.createGain();master.gain.value=0;master.connect(audio.destination);}await audio.resume();musicOn=!musicOn;master.gain.setTargetAtTime(musicOn?.6:0,audio.currentTime,.15);clearInterval(audioTimer);if(musicOn){nextNote=audio.currentTime+.03;scheduleAudio();audioTimer=setInterval(scheduleAudio,220);}musicButton.setAttribute('aria-pressed',String(musicOn));musicButton.setAttribute('aria-label',musicOn?'关闭音乐':'播放音乐');}catch{musicButton.setAttribute('aria-label','当前浏览器无法播放音乐');}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);if(audio)audio.suspend().catch(()=>{});}else{updateDays();last=0;if(ctx)raf=requestAnimationFrame(render);if(audio&&musicOn)audio.resume().then(()=>{nextNote=audio.currentTime+.03;scheduleAudio();}).catch(()=>{});}});
+if(ctx){build();resize();new ResizeObserver(resize).observe(scene);raf=requestAnimationFrame(render);}else{canvas.hidden=true;document.getElementById('fallback').hidden=false;}
+})();
+</script>
+</body>
+</html>
